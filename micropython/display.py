@@ -1,6 +1,6 @@
 """ Display object to interact with the custom 4 char LED strip display """
 
-from neopixel import Neopixel
+# from neopixel import Neopixel
 
 red =   (255,   0,   0)
 green = (0,   255,   0)
@@ -13,7 +13,7 @@ class Display:
         self.numpix = numpix
         self.gpiopin = gpiopin
         print("numpix=", self.numpix,", gpiopin = ", self.gpiopin)
-        self.pixels = Neopixel(self.numpix, 0, self.gpiopin, "GRB")
+        # self.pixels = Neopixel(self.numpix, 0, self.gpiopin, "GRB")
         self.side = 8
         self.mode = mode
         self.segments = {
@@ -75,38 +75,39 @@ class Display:
 
     def show(self, num, colon, color=blue, brightness=100):
         """ set the four numeric chars to a value."""
-        self.pixels.clear()
+        print("{} ({}@{})".format(num, color, brightness))
+        # self.pixels.clear()
 
-        if self.mode == "clock":
-            num = Display.sec2minsec(num)
+        # if self.mode == "clock":
+        #     num = Display.sec2minsec(num)
 
-        if num < 5:
-            color = red
-        if num == 0:
-            color = green
-        digit = int(num % 10)
-        for segment in self.segments["ones"][digit]:
-            self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
+        # if num < 5:
+        #     color = red
+        # if num == 0:
+        #     color = green
+        # digit = int(num % 10)
+        # for segment in self.segments["ones"][digit]:
+        #     self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
 
-        digit = int((num % 100) / 10)
-        for segment in self.segments["tens"][digit]:
-            self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
+        # digit = int((num % 100) / 10)
+        # for segment in self.segments["tens"][digit]:
+        #     self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
 
-        digit = int((num % 1000) / 100)
-        for segment in self.segments["hundreds"][digit]:
-            self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
+        # digit = int((num % 1000) / 100)
+        # for segment in self.segments["hundreds"][digit]:
+        #     self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
 
-        digit = int((num % 10000) / 1000)
-        for segment in self.segments["thousands"][digit]:
-            self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
+        # digit = int((num % 10000) / 1000)
+        # for segment in self.segments["thousands"][digit]:
+        #     self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
 
-        # Add colon
-        colon_brightness = brightness
-        if not colon:
-            colon_brightness = 0
-        self.pixels.set_pixel_line(128,129, color, colon_brightness)
-        self.pixels.set_pixel_line(135,136, color, colon_brightness)
-        self.pixels.set_pixel_line(141,142, color, colon_brightness)
-        self.pixels.set_pixel_line(148,149, color, colon_brightness)
+        # # Add colon
+        # colon_brightness = brightness
+        # if not colon:
+        #     colon_brightness = 0
+        # self.pixels.set_pixel_line(128,129, color, colon_brightness)
+        # self.pixels.set_pixel_line(135,136, color, colon_brightness)
+        # self.pixels.set_pixel_line(141,142, color, colon_brightness)
+        # self.pixels.set_pixel_line(148,149, color, colon_brightness)
 
-        self.pixels.show()
+        # self.pixels.show()

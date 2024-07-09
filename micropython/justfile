@@ -12,10 +12,10 @@ create_dir:
 copy:
     #!/usr/bin/env nu
     cd {{justfile_directory()}}
-    cp main.py deploy/
+    cp main.py deploy/code.py
     cp neopixel.py deploy/
     cp display.py deploy/
     cp board.py deploy/
 
 rsync:
-    cd {{justfile_directory()}}; rshell --quiet rsync -m deploy/ /pico
+    cd {{justfile_directory()}}; cp  deploy/*.py /Volumes/CIRCUITPY/

@@ -3,8 +3,8 @@ GymTimer - control a 4 digit timer based on input from a 3 button footpedal
 """
 
 import gc
-from time import localtime, sleep_ms
-from machine import Pin, Timer
+from time import localtime, sleep
+#from machine import Pin, Timer
 
 from display import Display
 
@@ -100,6 +100,6 @@ while True:
     while not buttons[0].clicked and not buttons[1].clicked and not buttons[2].clicked:
         pass
 
-    sleep_ms(20)    # debounce, in addition to HW debounce RC circuit
+    sleep(0.020)    # debounce, in addition to HW debounce RC circuit
     for button in buttons:
         button.check_for_action()
