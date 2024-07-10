@@ -6,12 +6,11 @@ import gc
 from time import localtime, sleep_ms
 from machine import Pin, Timer
 
-from display import Display
+from display import Display, RED, GREEN, BLUE
 
 LEFT_BUTTON_PIN   = 16
 RIGHT_BUTTON_PIN  = 17
 MIDDLE_BUTTON_PIN = 18
-
 
 
 def logtime():
@@ -73,22 +72,29 @@ colon = True
 
 
 def update_display(t):
-    # This gets called _twice each second_ (to allow us to pulse the colon).
-    # So if you want to do something once each second, put it in the
-    # if not colon block
+    """ This gets called _twice each second_ (to allow us to pulse the colon).
+    So if you want to do something once each second, put it in the
+    if not colon block
+    """
     global value, colon
 
     if not colon:		# only adjust the value every other invocation
         value = value - 1
         value = 0 if value < 0 else value % 10000
     colon = not colon
-    display.show(value, colon)   # "clock" converts seconds to MM:SS)
+    color = BLUE
+    if value < 5:
+        color = RED
+    if value == 0:
+        color = GREEN
+
+    display.show(value, colon, color)   # "clock" converts seconds to MM:SS)
 
 def start_timer(seconds):
     """ get the start value displayed quickly """
     global value   # make sure to update the global
     value = seconds
-    display.show(value, True)    
+    display.show(value, True)
 
 timer = Timer()         # global, single timer
 timer.init(period=500, mode=Timer.PERIODIC, callback=update_display)

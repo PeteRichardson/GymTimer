@@ -2,9 +2,9 @@
 
 from neopixel import Neopixel
 
-red =   (255,   0,   0)
-green = (0,   255,   0)
-blue =  (0,     0, 255)
+RED =   (255,   0,   0)
+GREEN = (0,   255,   0)
+BLUE =  (0,     0, 255)
 
 class Display:
     """Display object to interact with the custom 4 char LED strip display"""
@@ -73,17 +73,13 @@ class Display:
         s = (sec - (m * 60)) % 60
         return (m * 100) + s
 
-    def show(self, num, colon, color=blue, brightness=100):
+    def show(self, num, colon, color=BLUE, brightness=100):
         """ set the four numeric chars to a value."""
         self.pixels.clear()
 
         if self.mode == "clock":
             num = Display.sec2minsec(num)
 
-        if num < 5:
-            color = red
-        if num == 0:
-            color = green
         digit = int(num % 10)
         for segment in self.segments["ones"][digit]:
             self.pixels.set_pixel_line(segment[0], segment[1], color, brightness)
